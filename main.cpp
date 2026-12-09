@@ -1,6 +1,7 @@
 #include <iostream>
 #include <string>
 #include <limits>
+
 using namespace std;
 
 // Structure for storing student information
@@ -10,6 +11,7 @@ struct Node {
     string department;
     int year;
     float gpa;
+
     Node* next;
     Node* prev;
 };
@@ -39,6 +41,7 @@ Node* searchStudent(int id) {
         if (current->id == id) {
             return current;
         }
+
         current = current->next;
     }
 
@@ -52,15 +55,16 @@ Node* createStudentNode() {
     cout << "Enter Student ID: ";
     cin >> id;
 
+    // Check for duplicate ID
     if (searchStudent(id) != nullptr) {
-        cout << "Error: Student ID already exists!\n";
+        cout << "Error: Student ID already exists!\\n";
         return nullptr;
     }
 
     Node* newNode = new Node;
     newNode->id = id;
 
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    cin.ignore(numeric_limits<streamsize>::max(), '\\n');
 
     cout << "Enter Student Name: ";
     getline(cin, newNode->name);
@@ -97,7 +101,7 @@ void addAtBeginning() {
         head = newNode;
     }
 
-    cout << "Student added successfully!\n";
+    cout << "Student added successfully!\\n";
 }
 
 // Function to add a student at the end
@@ -117,7 +121,7 @@ void addAtEnd() {
         tail = newNode;
     }
 
-    cout << "Student added successfully!\n";
+    cout << "Student added successfully!\\n";
 }
 
 // Function to insert a student at a specific position
@@ -130,7 +134,7 @@ void insertAtPosition() {
     int total = countStudents();
 
     if (position < 1 || position > total + 1) {
-        cout << "Invalid position!\n";
+        cout << "Invalid position!\\n";
         return;
     }
 
@@ -162,27 +166,27 @@ void insertAtPosition() {
     current->next->prev = newNode;
     current->next = newNode;
 
-    cout << "Student inserted successfully!\n";
+    cout << "Student inserted successfully!\\n";
 }
 
 // Function to display students from beginning to end
 void displayForward() {
     if (head == nullptr) {
-        cout << "No student records found!\n";
+        cout << "No student records found!\\n";
         return;
     }
 
     Node* current = head;
 
-    cout << "\n===== STUDENT RECORDS (FORWARD) =====\n";
+    cout << "\\n===== STUDENT RECORDS (FORWARD) =====\\n";
 
     while (current != nullptr) {
-        cout << "\nStudent ID: " << current->id;
-        cout << "\nName: " << current->name;
-        cout << "\nDepartment: " << current->department;
-        cout << "\nYear: " << current->year;
-        cout << "\nGPA: " << current->gpa;
-        cout << "\n--------------------------------\n";
+        cout << "\\nStudent ID: " << current->id;
+        cout << "\\nName: " << current->name;
+        cout << "\\nDepartment: " << current->department;
+        cout << "\\nYear: " << current->year;
+        cout << "\\nGPA: " << current->gpa;
+        cout << "\\n--------------------------------\\n";
 
         current = current->next;
     }
@@ -191,20 +195,20 @@ void displayForward() {
 // Function to display students from end to beginning
 void displayBackward() {
     if (tail == nullptr) {
-        cout << "No student records found!\n";
+        cout << "No student records found!\\n";
         return;
     }
 
     Node* current = tail;
 
-    cout << "\n===== STUDENT RECORDS (BACKWARD) =====\n";
-    while (current != nullptr) {
-        cout << "\nStudent ID: " << current->id;
-        cout << "\nName: " << current->name;
-        cout << "\nDepartment: " << current->department;
-        cout << "\nYear: " << current->year;
-        cout << "\nGPA: " << current->gpa;
-        cout << "\n--------------------------------\n";
+    cout << "\\n===== STUDENT RECORDS (BACKWARD) =====\\n";
+while (current != nullptr) {
+        cout << "\\nStudent ID: " << current->id;
+        cout << "\\nName: " << current->name;
+        cout << "\\nDepartment: " << current->department;
+        cout << "\\nYear: " << current->year;
+        cout << "\\nGPA: " << current->gpa;
+        cout << "\\n--------------------------------\\n";
 
         current = current->prev;
     }
@@ -220,10 +224,10 @@ void searchByID() {
     Node* student = searchStudent(id);
 
     if (student == nullptr) {
-        cout << "Student not found!\n";
+        cout << "Student not found!\\n";
     }
     else {
-        cout << "\nStudent Found!\n";
+        cout << "\\nStudent Found!\\n";
         cout << "ID: " << student->id << endl;
         cout << "Name: " << student->name << endl;
         cout << "Department: " << student->department << endl;
@@ -242,11 +246,11 @@ void updateStudent() {
     Node* student = searchStudent(id);
 
     if (student == nullptr) {
-        cout << "Student not found!\n";
+        cout << "Student not found!\\n";
         return;
     }
 
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    cin.ignore(numeric_limits<streamsize>::max(), '\\n');
 
     cout << "Enter New Name: ";
     getline(cin, student->name);
@@ -260,7 +264,7 @@ void updateStudent() {
     cout << "Enter New GPA: ";
     cin >> student->gpa;
 
-    cout << "Student updated successfully!\n";
+    cout << "Student updated successfully!\\n";
 }
 
 // Function to delete a student by ID
@@ -273,10 +277,11 @@ void deleteStudent() {
     Node* current = searchStudent(id);
 
     if (current == nullptr) {
-        cout << "Student not found!\n";
+        cout << "Student not found!\\n";
         return;
     }
 
+    // If the node is the first node
     if (current == head) {
         head = current->next;
     }
@@ -284,6 +289,7 @@ void deleteStudent() {
         current->prev->next = current->next;
     }
 
+    // If the node is the last node
     if (current == tail) {
         tail = current->prev;
     }
@@ -293,7 +299,7 @@ void deleteStudent() {
 
     delete current;
 
-    cout << "Student deleted successfully!\n";
+    cout << "Student deleted successfully!\\n";
 }
 
 // Function to display the total number of students
@@ -320,26 +326,28 @@ int main() {
     int choice;
 
     do {
-        cout << "\n====================================\n";
-        cout << "       STUDENT MANAGEMENT SYSTEM     \n";
-        cout << "====================================\n";
+        cout << "\\n====================================\\n";
+        cout << "       STUDENT MANAGEMENT SYSTEM     \\n";
+        cout << "====================================\\n";
 
-        cout << "1. Add Student at Beginning\n";
-        cout << "2. Add Student at End\n";
-        cout << "3. Insert Student at Position\n";
-        cout << "4. Display Students Forward\n";
-        cout << "5. Display Students Backward\n";
-        cout << "6. Search Student by ID\n";
-        cout << "7. Update Student Information\n";
-        cout << "8. Delete Student by ID\n";
-        cout << "9. Display Total Students\n";
-        cout << "0. Exit\n";
+        cout << "1. Add Student at Beginning\\n";
+        cout << "2. Add Student at End\\n";
+        cout << "3. Insert Student at Position\\n";
+        cout << "4. Display Students (Head to Tail)\\n";
+        cout << "5. Display Students (Tail to Head)\\n";
+        cout << "6. Search Student by ID\\n";
+        cout << "7. Update Student Information\\n";
+        cout << "8. Delete Student by ID\\n";
+        cout << "9. Count Total Students\\n";
+        cout << "10. Check Duplicate Student ID\\n";
+        cout << "0. Exit\\n";
 
-        cout << "====================================\n";
+        cout << "====================================\\n";
         cout << "Enter Your Choice: ";
         cin >> choice;
 
         switch (choice) {
+
             case 1:
                 addAtBeginning();
                 break;
@@ -363,25 +371,41 @@ int main() {
             case 6:
                 searchByID();
                 break;
-
-            case 7:
+case 7:
                 updateStudent();
                 break;
 
             case 8:
                 deleteStudent();
                 break;
-                case 9:
+
+            case 9:
                 displayStudentCount();
                 break;
 
+            case 10: {
+                int id;
+
+                cout << "Enter Student ID: ";
+                cin >> id;
+
+                if (searchStudent(id) != nullptr) {
+                    cout << "Duplicate ID! Student already exists.\\n";
+                }
+                else {
+                    cout << "ID is available.\\n";
+                }
+
+                break;
+            }
+
             case 0:
                 clearList();
-                cout << "Program exited successfully!\n";
+                cout << "Program exited successfully!\\n";
                 break;
 
             default:
-                cout << "Invalid choice! Please try again.\n";
+                cout << "Invalid choice! Please try again.\\n";
         }
 
     } while (choice != 0);
